@@ -1,5 +1,6 @@
 # Load all the data.
 PATH_TO_TEST_DATA="data.dat"
+
 # Read the data into an array
 DATA=($(cat "$PATH_TO_TEST_DATA"))
 
@@ -15,7 +16,6 @@ sorted_data=($(for i in "${DATA[@]}"; do echo "$i"; done | sort -nr | head -n 10
 
 # sort by frequency of occurrence
 sorted_by_frequency=($(for i in "${DATA[@]}"; do echo "$i"; done | sort | uniq -c | sort -nr | awk '{print $2}'))  
-
 
 # print the sorted data
 echo "Top 10 by frequency:"
